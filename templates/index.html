@@ -2,11 +2,12 @@
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Meu site com Flask</title>
+    <title>{{ titulo }}</title>
 </head>
 <body>
-    <h1>Bem-vindos ao meu site!</h1>
-    <p>Este HTML está em um arquivo separado!</p>
+    <h1>{{ titulo }}</h1>
+    <p>{{ mensagem }}</p>
+    <p>{{ clima }}</p>
+    <footer>Feito por {{ autor }}</footer>
 </body>
 </html>
