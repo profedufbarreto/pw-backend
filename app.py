@@ -1,32 +1,58 @@
-import os
 from flask import Flask, render_template, request, redirect, url_for
-from werkzeug.utils import secure_filename
 
 app = Flask(__name__)
 
-PASTA_IMAGENS = os.path.join(app.root_path, "static", "images")
-os.makedirs(PASTA_IMAGENS, exist_ok=True)
-EXTENSOES_PERMITIDAS = {"png", "jpg", "jpeg", "gif", "webp"}
-
-def arquivo_permitido(nome_arquivo):
-    return "." in nome_arquivo and nome_arquivo.rsplit(".", 1)[1].lower() in EXTENSOES_PERMITIDAS
+# Lista em memória para armazenar as tarefas enquanto o servidor roda
+tarefas = [
+    {"id": 1, "descricao": "Revisar rotas no Flask", "prioridade": "Alta", "concluida": True},
+    {"id": 2, "descricao": "Praticar Jinja2 com listas", "prioridade": "Média", "concluida": False},
+]
 
 @app.route("/", methods=["GET", "POST"])
-def inicio():
+def index():
+    # Adicionar nova tarefa (POST)
     if request.method == "POST":
-        arquivos = request.files.getlist("fotos")
-        for arquivo in arquivos:
-            if arquivo and arquivo.filename != "" and arquivo_permitido(arquivo.filename):
-                nome_seguro = secure_filename(arquivo.filename)
-                arquivo.save(os.path.join(PASTA_IMAGENS, nome_seguro))
-        return redirect(url_for("inicio"))
+        descricao = request.form.get("descricao", "").strip()
+        prioridade = request.form.get("prioridade", "Média")
 
-    imagens = [
-        f for f in os.listdir(PASTA_IMAGENS)
-        if arquivo_permitido(f)
-    ]
+        if descricao:
+            novo_id = tarefas[-1]["id"] + 1 if tarefas else 1
+            tarefas.append({
+                "id": novo_id,
+                "descricao": descricao,
+                "prioridade": prioridade,
+                "concluida": False
+            })
+        return redirect(url_for("index"))
 
-    return render_template("index.html", imagens=imagens)
+    # Filtrar por prioridade via URL: /?prioridade=Alta (GET)
+    filtro = request.args.get("prioridade", "Todas")
+    if filtro != "Todas":
+        tarefas_exibidas = [t for t in tarefas if t["prioridade"] == filtro]
+    else:
+        tarefas_exibidas = tarefas
+
+    return render_template(
+        "index.html",
+        tarefas=tarefas_exibidas,
+        filtro_atual=filtro
+    )
+
+# Rota dinâmica para alternar status (concluída / pendente)
+@app.route("/concluir/<int:tarefa_id>")
+def concluir(tarefa_id):
+    for tarefa in tarefas:
+        if tarefa["id"] == tarefa_id:
+            tarefa["concluida"] = not tarefa["concluida"]
+            break
+    return redirect(url_for("index"))
+
+# Rota dinâmica para remover tarefa pelo ID
+@app.route("/excluir/<int:tarefa_id>")
+def excluir(tarefa_id):
+    global tarefas
+    tarefas = [t for t in tarefas if t["id"] != tarefa_id]
+    return redirect(url_for("index"))
 
 if __name__ == "__main__":
     app.run(debug=True)

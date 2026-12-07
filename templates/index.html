@@ -2,22 +2,67 @@
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
-    <title>Minhas Imagens</title>
+    <title>Gerenciador de Tarefas</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-    <h1>Galeria de Imagens</h1>
+    <h1>Gerenciador de Tarefas</h1>
 
-    <div class="galeria">
-        <img 
-            src="{{ url_for('static', filename='images/D_NQ_NP_2X_626996-MLB118959517775_102026-F-guitarra-tagima-single-cut-2h-escala-escura-almach-bks-lh.webp') }}" 
-            alt="Guitarra Tagima"
-        >
+    <form method="POST">
+        <div class="campo">
+            <label><strong>Nova Tarefa:</strong></label>
+            <input type="text" name="descricao" placeholder="Digite a tarefa..." required>
+        </div>
 
-        <img 
-            src="{{ url_for('static', filename='images/Les_Paul_Traditional.jpg') }}" 
-            alt="Segunda imagem"
-        >
-    </div>
+        <div class="campo">
+            <label><strong>Prioridade:</strong></label>
+            <select name="prioridade">
+                <option value="Alta">Alta</option>
+                <option value="Média" selected>Média</option>
+                <option value="Baixa">Baixa</option>
+            </select>
+        </div>
+
+        <button type="submit">Adicionar Tarefa</button>
+    </form>
+
+    <h2>Filtrar por Prioridade</h2>
+    <p class="filtros">
+        <a href="/?prioridade=Todas">Todas</a> |
+        <a href="/?prioridade=Alta">Alta</a> |
+        <a href="/?prioridade=Média">Média</a> |
+        <a href="/?prioridade=Baixa">Baixa</a>
+        (Atual: <strong>{{ filtro_atual }}</strong>)
+    </p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Descrição</th>
+                <th>Prioridade</th>
+                <th>Status</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for t in tarefas %}
+                <tr>
+                    <td>{{ t.id }}</td>
+                    <td>{{ t.descricao }}</td>
+                    <td>{{ t.prioridade }}</td>
+                    <td>{{ "Concluída" if t.concluida else "Pendente" }}</td>
+                    <td>
+                        <a href="{{ url_for('concluir', tarefa_id=t.id) }}">Alternar</a> |
+                        <a href="{{ url_for('excluir', tarefa_id=t.id) }}">Excluir</a>
+                    </td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="5">Nenhuma tarefa encontrada para este filtro.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
 </body>
 </html>

@@ -1,80 +1,11 @@
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    font-family: 'Segoe UI', Arial, sans-serif;
-    max-width: 900px;
-    margin: 0 auto;
-    padding: 20px;
-    background: #f0f2f5;
-    color: #333;
-}
-
-h1 {
-    color: #2c3e50;
-    margin-bottom: 15px;
-    border-bottom: 2px solid #2c3e50;
-    padding-bottom: 5px;
-}
-
-h2 {
-    margin-top: 25px;
-    margin-bottom: 10px;
-    color: #2c3e50;
-}
-
-.campo {
-    margin-bottom: 12px;
-}
-
-input {
+select {
     padding: 8px;
     width: 100%;
-    margin-top: 6px;
+    margin-top: 4px;
     background: white;
     border: 1px solid #ccc;
 }
 
-button {
-    padding: 10px 20px;
-    background: #2c3e50;
-    color: white;
-    border: none;
-    cursor: pointer;
-}
-
-button:hover {
-    background: #1a252f;
-}
-
-.galeria {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 15px;
-    margin-top: 15px;
-}
-
-.card-img {
-    background: white;
-    padding: 10px;
-    border-radius: 8px;
-    border: 1px solid #ddd;
-    text-align: center;
-}
-
-.card-img img {
-    width: 220px;
-    height: 160px;
-    object-fit: cover;
-    border-radius: 4px;
-    display: block;
-    margin-bottom: 6px;
-}
-
-.card-img p {
-    font-size: 0.85em;
-    color: #555;
+.filtros {
+    margin: 10px 0 15px 0;
 }
