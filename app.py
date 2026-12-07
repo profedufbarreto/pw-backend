@@ -1,73 +1,32 @@
-from flask import Flask, render_template, request
+import os
+from flask import Flask, render_template, request, redirect, url_for
+from werkzeug.utils import secure_filename
 
 app = Flask(__name__)
 
-@app.route("/")
+PASTA_IMAGENS = os.path.join(app.root_path, "static", "images")
+os.makedirs(PASTA_IMAGENS, exist_ok=True)
+EXTENSOES_PERMITIDAS = {"png", "jpg", "jpeg", "gif", "webp"}
+
+def arquivo_permitido(nome_arquivo):
+    return "." in nome_arquivo and nome_arquivo.rsplit(".", 1)[1].lower() in EXTENSOES_PERMITIDAS
+
+@app.route("/", methods=["GET", "POST"])
 def inicio():
-    return render_template(
-        "index.html",
-        titulo="Meu site com CSS",
-        mensagem="Estilização carregada diretamente da pasta static.",
-        autor="Dudu F. Barreto"
-    )
-
-@app.route("/calculadora", methods=["GET", "POST"])
-def calculadora():
-    resultado = None
-
     if request.method == "POST":
-        valor_hora = float(request.form.get("valor_hora", 0))
-        horas_semana = float(request.form.get("horas_semana", 0))
-        celsius = float(request.form.get("celsius", 0))
+        arquivos = request.files.getlist("fotos")
+        for arquivo in arquivos:
+            if arquivo and arquivo.filename != "" and arquivo_permitido(arquivo.filename):
+                nome_seguro = secure_filename(arquivo.filename)
+                arquivo.save(os.path.join(PASTA_IMAGENS, nome_seguro))
+        return redirect(url_for("inicio"))
 
-        salario_semanal = valor_hora * horas_semana
-        salario_mensal = salario_semanal * 4
-        kelvin = celsius + 273.15
-        fahrenheit = (celsius * 1.8) + 32
+    imagens = [
+        f for f in os.listdir(PASTA_IMAGENS)
+        if arquivo_permitido(f)
+    ]
 
-        resultado = {
-            "salario_semanal": salario_semanal,
-            "salario_mensal": salario_mensal,
-            "celsius": celsius,
-            "kelvin": kelvin,
-            "fahrenheit": fahrenheit
-        }
-
-    return render_template("calculadora.html", resultado=resultado)
-
-@app.route("/imc", methods=["GET", "POST"])
-def imc():
-    resultado = None
-
-    if request.method == "POST":
-        nome = request.form.get("nome", "").strip()
-        peso = float(request.form.get("peso", 0))
-        altura = float(request.form.get("altura", 0))
-
-        if altura > 0:
-            valor_imc = peso / (altura ** 2)
-
-            if valor_imc < 18.5:
-                classificacao = "Abaixo do peso"
-                cor = "#2980b9"
-            elif valor_imc < 25.0:
-                classificacao = "Peso normal"
-                cor = "#27ae60"
-            elif valor_imc < 30.0:
-                classificacao = "Sobrepeso"
-                cor = "#f39c12"
-            else:
-                classificacao = "Obesidade"
-                cor = "#c0392b"
-
-            resultado = {
-                "nome": nome,
-                "imc": valor_imc,
-                "classificacao": classificacao,
-                "cor": cor
-            }
-
-    return render_template("imc.html", resultado=resultado)
+    return render_template("index.html", imagens=imagens)
 
 if __name__ == "__main__":
     app.run(debug=True)

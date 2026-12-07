@@ -2,40 +2,22 @@
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
-    <title>{{ titulo }}</title>
+    <title>Minhas Imagens</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-    <h1>{{ titulo }}</h1>
-    <p>{{ mensagem }}</p>
+    <h1>Galeria de Imagens</h1>
 
-    <table>
-        <thead>
-            <tr>
-                <th>Tecnologia</th>
-                <th>Camada</th>
-                <th>Status</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td>Python + Flask</td>
-                <td>Back-end</td>
-                <td>Ativo</td>
-            </tr>
-            <tr>
-                <td>HTML5 + Jinja2</td>
-                <td>Templates</td>
-                <td>Ativo</td>
-            </tr>
-            <tr>
-                <td>CSS3</td>
-                <td>Estilização (Static)</td>
-                <td>Ativo</td>
-            </tr>
-        </tbody>
-    </table>
+    <div class="galeria">
+        <img 
+            src="{{ url_for('static', filename='images/D_NQ_NP_2X_626996-MLB118959517775_102026-F-guitarra-tagima-single-cut-2h-escala-escura-almach-bks-lh.webp') }}" 
+            alt="Guitarra Tagima"
+        >
 
-    <footer>Feito por {{ autor }}</footer>
+        <img 
+            src="{{ url_for('static', filename='images/Les_Paul_Traditional.jpg') }}" 
+            alt="Segunda imagem"
+        >
+    </div>
 </body>
 </html>
