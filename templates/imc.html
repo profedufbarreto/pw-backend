@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Cálculo de IMC</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>Cálculo de IMC</h1>
+    <p><a href="/">← Voltar para o início</a></p>
+
+    <form method="POST">
+        <div class="campo">
+            <label><strong>Nome:</strong></label>
+            <input type="text" name="nome" required>
+        </div>
+
+        <div class="campo">
+            <label><strong>Peso (kg):</strong></label>
+            <input type="number" step="0.1" name="peso" required>
+        </div>
+
+        <div class="campo">
+            <label><strong>Altura (m):</strong></label>
+            <input type="number" step="0.01" name="altura" placeholder="Ex: 1.75" required>
+        </div>
+
+        <button type="submit">Calcular IMC</button>
+    </form>
+
+    {% if resultado %}
+        <h2>Resultado para {{ resultado.nome }}</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Índice (IMC)</th>
+                    <th>Classificação</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>{{ "%.2f"|format(resultado.imc) }}</strong></td>
+                    <td style="color: {{ resultado.cor }}; font-weight: bold;">
+                        {{ resultado.classificacao }}
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    {% endif %}
+</body>
+</html>
