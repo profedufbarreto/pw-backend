@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Folha de Pagamento Semanal</title>
+</head>
+<body>
+    <h1>Fechamento Semanal da Equipe</h1>
+
+    <table border="1" cellpadding="8" cellspacing="0">
+        <thead>
+            <tr>
+                <th>Profissional</th>
+                <th>Cargo</th>
+                <th>Horas Trabalhadas</th>
+                <th>Valor/Hora</th>
+                <th>Regime</th>
+                <th>Total Semana</th>
+                <th>Projeção Mês (4x)</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for pessoa in equipe %}
+                {% set salario_semana = pessoa.horas * pessoa.valor_hora %}
+                {% set salario_mes = salario_semana * 4 %}
+                <tr>
+                    <td>{{ pessoa.nome }}</td>
+                    <td>{{ pessoa.cargo }}</td>
+                    <td>{{ pessoa.horas }}h</td>
+                    <td>R$ {{ "%.2f"|format(pessoa.valor_hora) }}</td>
+                    <td>
+                        {% if pessoa.horas > 40 %}
+                            <span style="color: blue;">Hora Extra (+{{ pessoa.horas - 40 }}h)</span>
+                        {% elif pessoa.horas == 40 %}
+                            <span style="color: green;">Integral</span>
+                        {% else %}
+                            <span style="color: gray;">Parcial</span>
+                        {% endif %}
+                    </td>
+                    <td>R$ {{ "%.2f"|format(salario_semana) }}</td>
+                    <td><strong>R$ {{ "%.2f"|format(salario_mes) }}</strong></td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>
