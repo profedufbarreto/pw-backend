@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <title>Turma - {{ info.curso }}</title>
+</head>
+<body>
+    <h1>Turma de {{ info.curso }}</h1>
+    <p>Turno: {{ info.turno }} | Total: {{ info.total }}</p>
+    
+    <h2>Lista de Alunos:</h2>
+    <ul>
+        {% for aluno in alunos %}
+            <li>{{ aluno }}</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
