@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Calculadora Back-end</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>Cálculos no Servidor</h1>
+    <p><a href="/">← Voltar para o início</a></p>
+
+    <form method="POST">
+        <div class="campo">
+            <label><strong>Valor da Hora (R$):</strong></label>
+            <input type="number" step="0.01" name="valor_hora" required>
+        </div>
+
+        <div class="campo">
+            <label><strong>Horas na Semana:</strong></label>
+            <input type="number" step="0.5" name="horas_semana" required>
+        </div>
+
+        <div class="campo">
+            <label><strong>Temperatura (°C):</strong></label>
+            <input type="number" step="0.1" name="celsius" required>
+        </div>
+
+        <button type="submit">Processar no Python</button>
+    </form>
+
+    {% if resultado %}
+        <h2>Resultado Processado</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Cálculo</th>
+                    <th>Valor</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Salário Semanal</td>
+                    <td>R$ {{ "%.2f"|format(resultado.salario_semanal) }}</td>
+                </tr>
+                <tr>
+                    <td>Salário Mensal</td>
+                    <td><strong>R$ {{ "%.2f"|format(resultado.salario_mensal) }}</strong></td>
+                </tr>
+                <tr>
+                    <td>Kelvin</td>
+                    <td>{{ "%.2f"|format(resultado.kelvin) }} K</td>
+                </tr>
+                <tr>
+                    <td>Fahrenheit</td>
+                    <td>{{ "%.2f"|format(resultado.fahrenheit) }} °F</td>
+                </tr>
+            </tbody>
+        </table>
+    {% endif %}
+</body>
+</html>
