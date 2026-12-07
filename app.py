@@ -1,31 +1,15 @@
-from flask import Flask
+from flask import Flask, render_template
 
 app = Flask(__name__)
 
-menu = """
-<nav>
-    <a href="/">Início</a> |
-    <a href="/sobre">Sobre</a> |
-    <a href="/contato">Contato</a>
-</nav>
-<hr>
-"""
-
 @app.route("/")
 def inicio():
-    return menu + "<h1>Página inicial!</h1><p>Bem-vindo(a) ao meu site!</p>"
-
-@app.route("/sobre")
-def sobre():
-    return menu + "<h1>Sobre</h1><p>Site feito com Python e Flask</p>"
-
-@app.route("/contato")
-def contato():
-    return menu + (
-        "<h1>Contato</h1>"
-        "<p>Email: contato@meusite.com</p>"
-        "<p>Tel: (51) 99999-9999</p>"
+    return render_template(
+        "index.html",
+        titulo="Meu site com CSS",
+        mensagem="Estilização carregada diretamente da pasta static.",
+        autor="Dudu F. Barreto"
     )
-
-if __name__ == "__main__":
-    app.run(debug=True)
+    
+    if __name__ == "__main__":
+        app.run(debug=True)
