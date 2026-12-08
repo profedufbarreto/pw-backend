@@ -2,57 +2,47 @@ from flask import Flask, render_template, request, redirect, url_for
 
 app = Flask(__name__)
 
-# Lista em memória para armazenar as tarefas enquanto o servidor roda
-tarefas = [
-    {"id": 1, "descricao": "Revisar rotas no Flask", "prioridade": "Alta", "concluida": True},
-    {"id": 2, "descricao": "Praticar Jinja2 com listas", "prioridade": "Média", "concluida": False},
-]
+# Lista em memória para armazenar os cadastros realizados
+cadastros = []
 
-@app.route("/", methods=["GET", "POST"])
-def index():
-    # Adicionar nova tarefa (POST)
+# Mapeamento dos valores do <select> para nomes completos na exibição
+NOMES_CURSOS = {
+    "web": "Programação Web",
+    "ia": "Inteligência Artificial",
+    "design": "Design"
+}
+
+@app.route("/")
+def inicio():
+    return redirect(url_for("cadastro"))
+
+@app.route("/cadastro", methods=["GET", "POST"])
+def cadastro():
+    erro = None
+
     if request.method == "POST":
-        descricao = request.form.get("descricao", "").strip()
-        prioridade = request.form.get("prioridade", "Média")
+        nome = request.form.get("nome", "").strip()
+        email = request.form.get("email", "").strip()
+        idade_str = request.form.get("idade", "")
+        curso_codigo = request.form.get("curso", "")
 
-        if descricao:
-            novo_id = tarefas[-1]["id"] + 1 if tarefas else 1
-            tarefas.append({
-                "id": novo_id,
-                "descricao": descricao,
-                "prioridade": prioridade,
-                "concluida": False
-            })
-        return redirect(url_for("index"))
+        # Validação no servidor (conforme destacado no material)
+        if not nome or not email or not idade_str or curso_codigo not in NOMES_CURSOS:
+            erro = "Preencha todos os campos corretamente."
+        else:
+            idade = int(idade_str)
+            if idade < 14 or idade > 99:
+                erro = "A idade deve estar entre 14 e 99 anos."
+            else:
+                cadastros.append({
+                    "nome": nome,
+                    "email": email,
+                    "idade": idade,
+                    "curso": NOMES_CURSOS[curso_codigo]
+                })
+                return redirect(url_for("cadastro"))
 
-    # Filtrar por prioridade via URL: /?prioridade=Alta (GET)
-    filtro = request.args.get("prioridade", "Todas")
-    if filtro != "Todas":
-        tarefas_exibidas = [t for t in tarefas if t["prioridade"] == filtro]
-    else:
-        tarefas_exibidas = tarefas
-
-    return render_template(
-        "index.html",
-        tarefas=tarefas_exibidas,
-        filtro_atual=filtro
-    )
-
-# Rota dinâmica para alternar status (concluída / pendente)
-@app.route("/concluir/<int:tarefa_id>")
-def concluir(tarefa_id):
-    for tarefa in tarefas:
-        if tarefa["id"] == tarefa_id:
-            tarefa["concluida"] = not tarefa["concluida"]
-            break
-    return redirect(url_for("index"))
-
-# Rota dinâmica para remover tarefa pelo ID
-@app.route("/excluir/<int:tarefa_id>")
-def excluir(tarefa_id):
-    global tarefas
-    tarefas = [t for t in tarefas if t["id"] != tarefa_id]
-    return redirect(url_for("index"))
+    return render_template("cadastro.html", cadastros=cadastros, erro=erro)
 
 if __name__ == "__main__":
     app.run(debug=True)

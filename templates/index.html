@@ -2,67 +2,44 @@
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
-    <title>Gerenciador de Tarefas</title>
+    <title>Calculadora Flask</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-    <h1>Gerenciador de Tarefas</h1>
+    <h1>Calculadora</h1>
 
     <form method="POST">
         <div class="campo">
-            <label><strong>Nova Tarefa:</strong></label>
-            <input type="text" name="descricao" placeholder="Digite a tarefa..." required>
+            <label><strong>Primeiro Número:</strong></label>
+            <input type="number" step="any" name="num1" required>
         </div>
 
         <div class="campo">
-            <label><strong>Prioridade:</strong></label>
-            <select name="prioridade">
-                <option value="Alta">Alta</option>
-                <option value="Média" selected>Média</option>
-                <option value="Baixa">Baixa</option>
+            <label><strong>Operação:</strong></label>
+            <select name="operacao">
+                <option value="soma">Somar (+)</option>
+                <option value="subtracao">Subtrair (-)</option>
+                <option value="multiplicacao">Multiplicar (×)</option>
+                <option value="divisao">Dividir (÷)</option>
             </select>
         </div>
 
-        <button type="submit">Adicionar Tarefa</button>
+        <div class="campo">
+            <label><strong>Segundo Número:</strong></label>
+            <input type="number" step="any" name="num2" required>
+        </div>
+
+        <button type="submit">Calcular</button>
     </form>
 
-    <h2>Filtrar por Prioridade</h2>
-    <p class="filtros">
-        <a href="/?prioridade=Todas">Todas</a> |
-        <a href="/?prioridade=Alta">Alta</a> |
-        <a href="/?prioridade=Média">Média</a> |
-        <a href="/?prioridade=Baixa">Baixa</a>
-        (Atual: <strong>{{ filtro_atual }}</strong>)
-    </p>
+    {% if erro %}
+        <p class="erro">{{ erro }}</p>
+    {% endif %}
 
-    <table>
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Descrição</th>
-                <th>Prioridade</th>
-                <th>Status</th>
-                <th>Ações</th>
-            </tr>
-        </thead>
-        <tbody>
-            {% for t in tarefas %}
-                <tr>
-                    <td>{{ t.id }}</td>
-                    <td>{{ t.descricao }}</td>
-                    <td>{{ t.prioridade }}</td>
-                    <td>{{ "Concluída" if t.concluida else "Pendente" }}</td>
-                    <td>
-                        <a href="{{ url_for('concluir', tarefa_id=t.id) }}">Alternar</a> |
-                        <a href="{{ url_for('excluir', tarefa_id=t.id) }}">Excluir</a>
-                    </td>
-                </tr>
-            {% else %}
-                <tr>
-                    <td colspan="5">Nenhuma tarefa encontrada para este filtro.</td>
-                </tr>
-            {% endfor %}
-        </tbody>
-    </table>
+    {% if resultado is not none %}
+        <div class="resultado">
+            Resultado: <strong>{{ resultado }}</strong>
+        </div>
+    {% endif %}
 </body>
 </html>
